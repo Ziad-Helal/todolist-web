@@ -1,9 +1,10 @@
+import { routerRoutes } from "@/routes";
 import { createRoot } from "react-dom/client";
-import App from "./App.tsx";
+import { RouterProvider } from "react-router";
 import "./index.css";
 
 createRoot(document.getElementById("root")!).render(
   // <StrictMode>
-  <App />
+  <RouterProvider router={routerRoutes} />
   // </StrictMode>,
 );

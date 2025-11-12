@@ -1,3 +1,5 @@
+import { Outlet } from "react-router";
+
 export default function App() {
-  return <p>App</p>;
+  return <Outlet />;
 }
