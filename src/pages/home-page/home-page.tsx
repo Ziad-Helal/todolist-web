@@ -1,3 +1,9 @@
+import { General_Section } from "@/components/layouts";
+
 export default function Home_Page() {
-  return <p>Home_Page</p>;
+  return (
+    <General_Section>
+      <p>Home_Page</p>
+    </General_Section>
+  );
 }
