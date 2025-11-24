@@ -5,7 +5,7 @@ export default function Main_PageLayout() {
   return (
     <>
       <Main_PageLayout_Header />
-      <main>
+      <main className="min-h-[calc(100svh-45px)] flex flex-col justify-center">
         <Outlet />
       </main>
     </>

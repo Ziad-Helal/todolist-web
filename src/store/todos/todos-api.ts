@@ -1,4 +1,4 @@
-import { deleteRequest, getRequest, postRequest } from "@/services";
+import { mainApi } from "@/services";
 import type { APIError, Pagination } from "@/types/api-globals";
 import type {
   CreateTodo_Request,
@@ -21,21 +21,21 @@ const endpoints = {
 };
 
 export function findAll(requestBody?: Pagination) {
-  return getRequest<FindAllTodos_Response, APIError>(endpoints.findAll, { params: requestBody });
+  return mainApi.getRequest<FindAllTodos_Response, APIError>(endpoints.findAll, { params: requestBody });
 }
 
 export function findOne(requestBody: FindOneTodo_Request) {
-  return getRequest<Todo, APIError>(endpoints.findOne + requestBody.id);
+  return mainApi.getRequest<Todo, APIError>(endpoints.findOne + requestBody.id);
 }
 
 export function createOne(requestBody: CreateTodo_Request) {
-  return postRequest<CreateTodo_Request, CreateTodo_Response, APIError>(endpoints.createOne, requestBody);
+  return mainApi.postRequest<CreateTodo_Request, CreateTodo_Response, APIError>(endpoints.createOne, requestBody);
 }
 
 export function updateOne(requestBody: UpdateTodo_Request) {
-  return postRequest<UpdateTodo_Request, UpdateTodo_Response, APIError>(endpoints.updateOne + requestBody.id, requestBody);
+  return mainApi.postRequest<UpdateTodo_Request, UpdateTodo_Response, APIError>(endpoints.updateOne + requestBody.id, requestBody);
 }
 
 export function deleteOne(requestBody: DeleteTodo_Request) {
-  return deleteRequest<DeleteTodo_Request, DeleteTodo_Response, APIError>(endpoints.deleteOne + requestBody.id);
+  return mainApi.deleteRequest<DeleteTodo_Request, DeleteTodo_Response, APIError>(endpoints.deleteOne + requestBody.id);
 }

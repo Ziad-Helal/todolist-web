@@ -127,4 +127,10 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
+  /* Removing the Eye icon from password inputs */
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear {
+    display: none;
+  }
 }

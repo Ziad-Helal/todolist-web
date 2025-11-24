@@ -1,2 +1,2 @@
-export { axiosHeadersSetup, deleteRequest, getRequest, patchRequest, postRequest, putRequest, useAxios } from "./api-service";
-export { badHint, goodHint } from "./hint-service";
+export * from "./api-service";
+export * from "./hint-service";

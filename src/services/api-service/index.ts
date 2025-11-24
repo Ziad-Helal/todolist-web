@@ -1,2 +1,3 @@
-export { deleteRequest, getRequest, patchRequest, postRequest, putRequest } from "./api";
-export { axiosHeadersSetup, default as useAxios } from "./axios";
+export { MainApi } from "./api";
+export { mainApi } from "./api-instances";
+export { axiosMainInstance, useAxiosMainConfig } from "./axios-main-config";

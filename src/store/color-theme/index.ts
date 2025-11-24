@@ -1,1 +1,1 @@
-export { ColorThemeProvider, useColorTheme } from "./color-theme";
+export * from "./color-theme";

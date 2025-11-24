@@ -1,4 +1,4 @@
-import { badHint, goodHint } from "@/services";
+import { goodHint } from "@/services";
 import { queryKeys } from "@/store";
 import type { APIError, Pagination } from "@/types/api-globals";
 import type {
@@ -14,7 +14,6 @@ import type {
 } from "@/types/entities";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
-import { useEffect } from "react";
 import { createOne, deleteOne, findAll, findOne, updateOne } from "./todos-api";
 
 export function useFindAllTodos(pagination: Pagination) {
@@ -23,9 +22,9 @@ export function useFindAllTodos(pagination: Pagination) {
     queryFn: () => findAll(pagination),
   });
 
-  useEffect(() => {
-    query.error && badHint(query.error.response?.data.title);
-  }, [query.error]);
+  // useEffect(() => {
+  //   query.error && badHint(query.error.response?.data.title);
+  // }, [query.error]);
 
   return query;
 }
@@ -36,9 +35,9 @@ export function useFindOneTodo(requestBody: FindOneTodo_Request) {
     queryFn: () => findOne(requestBody),
   });
 
-  useEffect(() => {
-    query.error && badHint(query.error.response?.data.title);
-  }, [query.error]);
+  // useEffect(() => {
+  //   query.error && badHint(query.error.response?.data.title);
+  // }, [query.error]);
 
   return query;
 }
@@ -51,10 +50,10 @@ export function useCreateTodo() {
       goodHint(response);
       queryClient.invalidateQueries({ queryKey: [queryKeys.allTodos] });
     },
-    onError: ({ response }) => {
-      const error = response?.data;
-      if (error) badHint(error.title);
-    },
+    // onError: ({ response }) => {
+    //   const error = response?.data;
+    //   if (error) badHint(error.title);
+    // },
   });
   return mutation;
 }
@@ -67,10 +66,10 @@ export function useUpdateTodo() {
       goodHint(response);
       queryClient.invalidateQueries({ queryKey: [queryKeys.allTodos] });
     },
-    onError: ({ response }) => {
-      const error = response?.data;
-      if (error) badHint(error.title);
-    },
+    // onError: ({ response }) => {
+    //   const error = response?.data;
+    //   if (error) badHint(error.title);
+    // },
   });
   return mutation;
 }
@@ -83,10 +82,10 @@ export function useDeleteTodo() {
       goodHint(response);
       queryClient.invalidateQueries({ queryKey: [queryKeys.allTodos] });
     },
-    onError: ({ response }) => {
-      const error = response?.data;
-      if (error) badHint(error.title);
-    },
+    // onError: ({ response }) => {
+    //   const error = response?.data;
+    //   if (error) badHint(error.title);
+    // },
   });
   return mutation;
 }

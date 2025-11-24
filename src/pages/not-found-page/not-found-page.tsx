@@ -1,3 +1,9 @@
+import { General_Section } from "@/components/layouts";
+
 export default function NotFound_Page() {
-  return <p>NotFound_Page</p>;
+  return (
+    <General_Section>
+      <p>NotFound_Page</p>
+    </General_Section>
+  );
 }
