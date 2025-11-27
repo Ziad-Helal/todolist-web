@@ -1,4 +1,5 @@
 import { AxiosError, type AxiosInstance, type AxiosRequestConfig, type AxiosResponse } from "axios";
+import { stringify } from "qs";
 
 export class MainApi {
   private axiosInstance;
@@ -18,7 +19,10 @@ export class MainApi {
    */
   getRequest<ResponseType, ErrorType>(endpoint: string, config?: AxiosRequestConfig<void>) {
     return this.axiosInstance
-      .get<ResponseType, AxiosResponse<ResponseType, void>, void>(endpoint, config)
+      .get<ResponseType, AxiosResponse<ResponseType, void>, void>(endpoint, {
+        paramsSerializer: (params) => stringify(params, { arrayFormat: "repeat", allowDots: true }),
+        ...config,
+      })
       .then(({ data }) => data)
       .catch((error: AxiosError<ErrorType>) => Promise.reject(error));
   }

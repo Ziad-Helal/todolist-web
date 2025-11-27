@@ -22,5 +22,5 @@ export function signOut() {
 }
 
 export function refreshAccess() {
-  return mainApi.postRequest<{}, User, APIError>(endpoints.refreshAccess, {});
+  return mainApi.patchRequest<{}, User, APIError>(endpoints.refreshAccess, {});
 }

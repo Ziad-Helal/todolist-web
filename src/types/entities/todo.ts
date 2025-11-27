@@ -1,12 +1,11 @@
-import type { Pagination } from "@/types/api-globals";
+import type { Pagination_Response } from "@/types/api-globals";
 
 export interface Todo extends CreateTodo_Request {
   id: string;
 }
 
-export interface FindAllTodos_Response {
-  items: Todo[];
-  metadata: Pagination;
+export interface FindAllTodos_Response extends Pagination_Response {
+  data: Todo[];
 }
 
 export interface FindOneTodo_Request {

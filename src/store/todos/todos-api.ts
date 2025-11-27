@@ -1,5 +1,5 @@
 import { mainApi } from "@/services";
-import type { APIError, Pagination } from "@/types/api-globals";
+import type { APIError, Pagination_Request } from "@/types/api-globals";
 import type {
   CreateTodo_Request,
   CreateTodo_Response,
@@ -20,7 +20,7 @@ const endpoints = {
   deleteOne: import.meta.env.VITE_API_DELETE_TODO_ENDPOINT as string,
 };
 
-export function findAll(requestBody?: Pagination) {
+export function findAll(requestBody?: Pagination_Request) {
   return mainApi.getRequest<FindAllTodos_Response, APIError>(endpoints.findAll, { params: requestBody });
 }
 

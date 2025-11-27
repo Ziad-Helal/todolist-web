@@ -1,2 +1,2 @@
-export type { APIError } from "./error";
-export type { Pagination } from "./pagination";
+export type * from "./error";
+export type * from "./pagination";

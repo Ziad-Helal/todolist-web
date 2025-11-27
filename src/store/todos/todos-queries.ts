@@ -1,6 +1,6 @@
 import { goodHint } from "@/services";
 import { queryKeys } from "@/store";
-import type { APIError, Pagination } from "@/types/api-globals";
+import type { APIError, Pagination_Request } from "@/types/api-globals";
 import type {
   CreateTodo_Request,
   CreateTodo_Response,
@@ -16,8 +16,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { createOne, deleteOne, findAll, findOne, updateOne } from "./todos-api";
 
-export function useFindAllTodos(pagination: Pagination) {
-  const query = useQuery<FindAllTodos_Response, AxiosError<APIError, Pagination>, FindAllTodos_Response>({
+export function useFindAllTodos(pagination: Pagination_Request) {
+  const query = useQuery<FindAllTodos_Response, AxiosError<APIError, Pagination_Request>, FindAllTodos_Response>({
     queryKey: [queryKeys.allTodos],
     queryFn: () => findAll(pagination),
   });
