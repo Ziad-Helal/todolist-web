@@ -13,7 +13,7 @@ export default function App() {
       {isAuthenticatingUser ? (
         <div className="h-svh flex gap-1.5 items-center justify-center">
           <Spinner className="size-6" />
-          <span>Authnericating</span>
+          <span>Authenticating</span>
         </div>
       ) : (
         <Outlet />

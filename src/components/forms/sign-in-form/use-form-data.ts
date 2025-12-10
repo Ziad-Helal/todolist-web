@@ -12,8 +12,8 @@ const formSchema = z.object({
 });
 
 const defaultValues: SchemaType = {
-  email: "Zi@Zo.CO",
-  password: "Pa$$w0rd",
+  email: "admin@todolist.com",
+  password: "Admin1@todolist",
 };
 
 const fields: FormField<SchemaType>[] = [
